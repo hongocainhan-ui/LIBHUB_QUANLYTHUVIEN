@@ -1,0 +1,111 @@
+/* ===== Nền và bố cục chung ===== */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #f4f6f9;
+  color: #222;
+}
+
+header {
+  background: #1f4e79;
+  color: #fff;
+  padding: 16px 24px;
+}
+
+header h1 { margin: 0 0 12px; font-size: 22px; }
+
+/* Flexbox: xếp các nút điều hướng trên một hàng */
+nav { display: flex; gap: 8px; }
+
+main {
+  max-width: 1000px;
+  margin: 24px auto;
+  padding: 0 16px;
+}
+
+/* ===== Các phần nội dung: chỉ hiện phần đang active ===== */
+.section { display: none; }
+.section.active { display: block; }
+
+h2 { margin-top: 0; color: #1f4e79; }
+
+/* ===== Nút ===== */
+button {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 4px;
+  background: #2e75b6;
+  color: #fff;
+  cursor: pointer;
+}
+button:hover { background: #1f4e79; }
+button.danger { background: #c0392b; }
+button.danger:hover { background: #922b21; }
+
+.nav-btn {
+  background: rgba(255, 255, 255, 0.15);
+}
+.nav-btn.active { background: #fff; color: #1f4e79; font-weight: bold; }
+
+/* ===== Form và ô nhập ===== */
+.card-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  background: #fff;
+  padding: 16px;
+  border-radius: 6px;
+  margin-bottom: 16px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+input, select {
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  flex: 1 1 180px;   /* co giãn tối thiểu 180px */
+}
+
+.search {
+  width: 100%;
+  margin-bottom: 12px;
+}
+
+/* ===== Bảng dữ liệu ===== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+th, td {
+  padding: 10px;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+}
+
+th { background: #dce6f1; }
+
+/* ===== Nhãn trạng thái ===== */
+.badge {
+  padding: 3px 8px;
+  border-radius: 12px;
+  font-size: 13px;
+  color: #fff;
+}
+.badge.ok { background: #27ae60; }
+.badge.busy { background: #e67e22; }
+
+/* ===== Thông báo ===== */
+.message {
+  padding: 12px;
+  border-radius: 4px;
+  margin-bottom: 16px;
+  color: #fff;
+}
+.message.success { background: #27ae60; }
+.message.error { background: #c0392b; }
+.hidden { display: none; }

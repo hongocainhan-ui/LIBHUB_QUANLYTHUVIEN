@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quản lý thư viện trường học</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header>
+    <h1>Thư viện trường học</h1>
+    <!-- Thanh điều hướng: mỗi nút có data-section trỏ tới một phần của trang -->
+    <nav>
+      <button class="nav-btn active" data-section="books">Sách</button>
+      <button class="nav-btn" data-section="members">Độc giả</button>
+      <button class="nav-btn" data-section="loans">Mượn / Trả</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Thông báo thành công/lỗi -->
+    <div id="message" class="message hidden"></div>
+
+    <!-- ===== PHẦN SÁCH ===== -->
+    <section id="books" class="section active">
+      <h2>Quản lý sách</h2>
+
+      <form id="book-form" class="card-form">
+        <input name="title" placeholder="Tên sách" required>
+        <input name="author" placeholder="Tác giả" required>
+        <input name="isbn" placeholder="ISBN" required>
+        <button type="submit">Thêm sách</button>
+      </form>
+
+      <input id="book-search" class="search" placeholder="Tìm theo tên sách hoặc tác giả...">
+
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th><th>Tên sách</th><th>Tác giả</th><th>ISBN</th><th>Trạng thái</th><th></th>
+          </tr>
+        </thead>
+        <tbody id="book-table"></tbody>
+      </table>
+    </section>
+
+    <!-- ===== PHẦN ĐỘC GIẢ ===== -->
+    <section id="members" class="section">
+      <h2>Quản lý độc giả</h2>
+
+      <form id="member-form" class="card-form">
+        <input name="fullName" placeholder="Họ và tên" required>
+        <input name="email" type="email" placeholder="Email" required>
+        <select name="type">
+          <option value="Student">Sinh viên</option>
+          <option value="Teacher">Giảng viên</option>
+        </select>
+        <input name="info" placeholder="Lớp / Khoa">
+        <button type="submit">Thêm độc giả</button>
+      </form>
+
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th><th>Họ tên</th><th>Email</th><th>Loại</th><th>Lớp / Khoa</th><th></th>
+          </tr>
+        </thead>
+        <tbody id="member-table"></tbody>
+      </table>
+    </section>
+
+    <!-- ===== PHẦN MƯỢN / TRẢ ===== -->
+    <section id="loans" class="section">
+      <h2>Mượn và trả sách</h2>
+
+      <form id="loan-form" class="card-form">
+        <select id="loan-book" required></select>
+        <select id="loan-member" required></select>
+        <button type="submit">Mượn sách</button>
+      </form>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Sách</th><th>Độc giả</th><th>Ngày mượn</th><th>Hạn trả</th><th>Trạng thái</th><th></th>
+          </tr>
+        </thead>
+        <tbody id="loan-table"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <!-- Thứ tự quan trọng: api.js phải được tải trước app.js -->
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
